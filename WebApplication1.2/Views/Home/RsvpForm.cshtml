@@ -1,0 +1,128 @@
+﻿@model Calculator.Models.Class
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Калькулятор</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            max-width: 500px;
+        }
+        .field-validation-error {
+            color: red;
+            font-size: 0.9em;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .form-group label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .radio-item {
+            display: flex;
+            align-items: center;
+        }
+        .radio-item input[type="radio"] {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+        }
+        .radio-item label {
+            font-weight: normal;
+            display: inline;
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+        input[type="text"] {
+            width: 200px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .info {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Калькулятор (sbyte и double)</h2>
+    <p class="info">Выберите операцию с помощью радио-кнопок</p>
+    
+    @using (Html.BeginForm())
+    {
+        <div class="form-group">
+            <label>Первое число (sbyte, от -128 до 127):</label>
+            @Html.TextBoxFor(x => x.firstnum, new { @type = "number", step = "1", min = "-128", max = "127" })
+            @Html.ValidationMessageFor(x => x.firstnum)
+        </div>
+        
+        <div class="form-group">
+            <label>Второе число (double):</label>
+            @Html.TextBoxFor(x => x.secondnum, new { @type = "number", step = "any" })
+            @Html.ValidationMessageFor(x => x.secondnum)
+        </div>
+        
+        <div class="form-group">
+            <label>Выберите операцию:</label>
+            <div class="radio-group">
+                <div class="radio-item">
+                    @Html.RadioButtonFor(x => x.oper, "+", new { id = "oper_plus" })
+                    <label for="oper_plus">Сложение (+)</label>
+                </div>
+                
+                <div class="radio-item">
+                    @Html.RadioButtonFor(x => x.oper, "-", new { id = "oper_minus" })
+                    <label for="oper_minus">Вычитание (-)</label>
+                </div>
+                
+                <div class="radio-item">
+                    @Html.RadioButtonFor(x => x.oper, "*", new { id = "oper_multiply" })
+                    <label for="oper_multiply">Умножение (*)</label>
+                </div>
+                
+                <div class="radio-item">
+                    @Html.RadioButtonFor(x => x.oper, "/", new { id = "oper_divide" })
+                    <label for="oper_divide">Деление (/)</label>
+                </div>
+            </div>
+            @Html.ValidationMessageFor(x => x.oper)
+        </div>
+        
+        <input type="submit" value="Вычислить" />
+    }
+</body>
+</html>

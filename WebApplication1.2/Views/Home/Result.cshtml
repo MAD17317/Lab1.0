@@ -1,0 +1,89 @@
+﻿@model Calculator.Models.Class
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Результат</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            max-width: 500px;
+        }
+        .error {
+            color: red;
+            background-color: #ffeeee;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ffcccc;
+        }
+        .result {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .info {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-left: 3px solid #3498db;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 15px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .back-link:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <h1>РЕЗУЛЬТАТ ВЫЧИСЛЕНИЯ</h1>
+
+    @if (ViewData.ModelState.ErrorCount > 0)
+    {
+        <div class="error">
+            <h3>Обнаружены ошибки:</h3>
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <p>❌ @error.ErrorMessage</p>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="result">
+            @Model.firstnum @Model.oper @Model.secondnum.ToString("F4") = @Model.Result.ToString("F4")
+        </div>
+        
+        <div class="info">
+            <p><strong>Информация о типах данных:</strong></p>
+            <ul>
+                <li>Первое число: sbyte (значение: @Model.firstnum)</li>
+                <li>Второе число: double (значение: @Model.secondnum.ToString("F4"))</li>
+                <li>Результат: double (значение: @Model.Result.ToString("F4"))</li>
+                <li>Выбранная операция: @Model.oper</li>
+            </ul>
+        </div>
+    }
+
+    <p>@Html.ActionLink("← Вернуться к калькулятору", "RsvpForm", null, new { @class = "back-link" })</p>
+</body>
+</html>
